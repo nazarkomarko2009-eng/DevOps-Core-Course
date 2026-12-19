@@ -1,0 +1,26 @@
+# VCS metadata — never ship git history (secrets can hide in old commits)
+.git/
+.gitignore
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Virtualenvs
+venv/
+.venv/
+
+# Local env files (may contain secrets)
+.env
+
+# Editor dirs
+.vscode/
+.idea/
+
+# Not needed at runtime
+docs/
+tests/
+*.md
+*.log
+Dockerfile
+.dockerignore

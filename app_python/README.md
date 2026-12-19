@@ -67,3 +67,29 @@ Unknown paths return a JSON `404`, server errors return a JSON `500`.
 | `HOST`   | `0.0.0.0` | Interface to bind to (`0.0.0.0` = all)        |
 | `PORT`   | `5000`    | TCP port to listen on                         |
 | `DEBUG`  | `False`   | Flask debug mode (`true` to enable; never in production) |
+
+
+## Docker
+
+Dockerfiles: [single-stage](Dockerfile) · [multi-stage](Dockerfile.multi)
+
+### Build
+
+```bash
+docker build -f Dockerfile.multi -t devops-info-service:lab02-multi .
+```
+
+### Run
+
+```bash
+# host port 8080 -> container port 5000
+docker run -d --rm -p 8080:5000 --name devops-info devops-info-service:lab02-multi
+curl http://localhost:8080/health
+```
+
+### Pull from registry
+
+```bash
+docker pull ghcr.io/nazarkomarko2009-eng/devops-info-service:1.0.0
+docker run -d --rm -p 8080:5000 ghcr.io/nazarkomarko2009-eng/devops-info-service:1.0.0
+```
