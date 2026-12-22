@@ -1,3 +1,4 @@
+[![Python CI](https://github.com/nazarkomarko2009-eng/DevOps-Core-Course/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nazarkomarko2009-eng/DevOps-Core-Course/actions/workflows/python-ci.yml)
 # DevOps Info Service
 
 ## Overview 
