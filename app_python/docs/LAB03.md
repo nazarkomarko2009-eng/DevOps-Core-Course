@@ -30,3 +30,4 @@ All checks passed!
 ## 5. Challenges & Solutions
 
 **Workflow never ran.** After pushing, the Actions tab showed 0 runs and the PR had 0 checks. `git check-ignore -v .github/workflows/python-ci.yml` showed that line 9 of the course repo's root `.gitignore` ignores `.github/workflows/`, so `git add` silently skipped the file and it never reached GitHub. Adding it with `git add -f` fixed it.
+I use SHA tags on every build plus SemVer from git tags. Every image gets an immutable `git-<sha>` tag, so any deployment can be traced back to the exact commit, and a SemVer tag (`1.0.0`, `1.1.0`, ...) marks real releases, continuing the `1.0.0` I published by hand in Lab 2 and giving Lab 9's Kubernetes Deployment a stable version to pin. CalVer would fit a service nobody pins, but here the version number is the contract the cluster relies on; `latest` only follows `master` as a convenience pointer and is never deployed. 
