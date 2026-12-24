@@ -18,8 +18,8 @@ PS> ruff check .
 All checks passed!
 ```
 
-## 2. CI workflow
-
+    ## 2. CI workflow
+- PR run (tests pass, docker job skipped on pull_request — no publishing from PRs): https://github.com/nazarkomarko2009-eng/DevOps-Core-Course/actions/runs/51562957089
 - Green run: https://github.com/nazarkomarko2009-eng/DevOps-Core-Course/actions/runs/51320212652
 - Workflow file: [.github/workflows/python-ci.yml](../../.github/workflows/python-ci.yml)
 
