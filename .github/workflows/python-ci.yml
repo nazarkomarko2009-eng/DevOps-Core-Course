@@ -2,7 +2,7 @@ name: Python CI
 
 on:
   push:
-    branches: [master] 
+    branches: [master]
     tags: ["v*"]
     paths:
       - "app_python/**"
@@ -56,8 +56,23 @@ jobs:
       - name: Test (pytest)
         working-directory: app_python
         run: pytest -q --cov=. --cov-report=term-missing
+
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Trivy dependency scan (gate)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: app_python
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+
   docker:
-    needs: test
+    needs: [test, scan]
     runs-on: ubuntu-24.04
     if: github.event_name != 'pull_request'
     permissions:
