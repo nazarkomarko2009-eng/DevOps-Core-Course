@@ -55,7 +55,7 @@ jobs:
       - name: Test (pytest)
         working-directory: app_python
         run: pytest -q --cov=. --cov-report=term-missing
-          docker:
+docker:
     needs: test
     runs-on: ubuntu-24.04
     if: github.event_name != 'pull_request'
